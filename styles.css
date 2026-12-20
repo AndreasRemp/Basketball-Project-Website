@@ -973,18 +973,20 @@ h1 .line:last-child{
   position:absolute;inset:0;
   width:100%;height:100%;object-fit:cover;display:block;
 }
+/* Both frames sit at full size, exactly on top of each other. The wipe clips
+   the top one rather than resizing it, so the tracked frame is revealed and
+   hidden in place and stays registered with the plain frame underneath.
+   Sizing the box itself squashed the image as the handle moved. */
 .cs-top{
   position:absolute;inset:0;
-  width:var(--cs);
-  overflow:hidden;
-  will-change:width;
+  width:100%;
+  clip-path:inset(0 calc(100% - var(--cs)) 0 0);
+  will-change:clip-path;
 }
-/* hold the tracked frame at the frame's full width inside a clipped box, so
-   it stays registered with the plain frame underneath instead of squashing */
-.cs-top img{width:min(100%,1px);min-width:100%;}
-.cs-top::after{
-  content:'';position:absolute;top:0;bottom:0;right:0;width:2px;
-  background:var(--accent);
+/* the seam sits on the frame, not the clipped layer, which would hide it */
+.cs-frame::after{
+  content:'';position:absolute;top:0;bottom:0;left:var(--cs);width:2px;
+  margin-left:-1px;background:var(--accent);z-index:2;pointer-events:none;
 }
 
 .cs-label{
