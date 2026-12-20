@@ -35,7 +35,7 @@
 <header class="site-header" id="siteHeader">
   <div class="wrap header-inner">
     <a class="brand" href="#top">
-      <img class="brand-glyph" src="assets/img/logo-mark.png" alt="" width="256" height="256" />
+      <img class="brand-glyph" src="assets/img/logo-mark.png" alt="" aria-hidden="true" width="256" height="256" />
       <span class="brand-word">Shootalyze</span>
     </a>
     <button class="nav-toggle" id="navToggle" type="button"
@@ -113,6 +113,10 @@
           <span class="hstat-label">release height</span>
         </div>
       </div>
+      <!-- These three come from the shot broken down in #output, not from the
+           clip playing beside them. Said plainly, because unlabelled numbers
+           next to a video read as that video's numbers. -->
+      <a class="hstat-source" href="#output" data-rise="6">From the shot broken down below</a>
     </div>
 
     <div class="hero-visual" data-rise="4">
@@ -621,7 +625,7 @@
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <a class="brand small" href="#top">
-      <img class="brand-glyph" loading="lazy" decoding="async" src="assets/img/logo-mark.png" alt="" width="256" height="256" />
+      <img class="brand-glyph" loading="lazy" decoding="async" src="assets/img/logo-mark.png" alt="" aria-hidden="true" width="256" height="256" />
       Shootalyze
     </a>
     <span class="foot-note">Pre-launch prototype</span>
