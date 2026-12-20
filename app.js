@@ -412,6 +412,19 @@ function initSequence() {
   show("0");
 }
 
+/* ---------- Drag-to-compare wipe ----------
+   The range input is the source of truth, so dragging, clicking and the
+   arrow keys all work without separate pointer handling. */
+function initCompare() {
+  const frame = $("#compareShot .cs-frame");
+  const range = $("#csRange");
+  if (!frame || !range) return;
+
+  const apply = () => frame.style.setProperty("--cs", `${range.value}%`);
+  range.addEventListener("input", apply);
+  apply();
+}
+
 /* ---------- Boot ---------- */
 renderDemo();
 initDemoVideo();
@@ -423,3 +436,4 @@ initAccordion();
 initTilt();
 initScopeParallax();
 initSequence();
+initCompare();
