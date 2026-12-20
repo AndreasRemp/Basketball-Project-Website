@@ -119,16 +119,21 @@
     </div>
 
     <div class="hero-visual" data-rise="4">
-      <!-- The product, not footage. A landscape clip of someone shooting shows
-           the sport; this shows the thing being sold, with its numbers legible
-           from across the room. -->
-      <div class="device" id="heroDevice">
-        <span class="device-notch" aria-hidden="true"></span>
-        <div class="device-screen">
-          <img src="assets/img/app-screen.jpg" width="700" height="1320"
-               alt="The app after a session: the shot replayed, an overall score of 73, the best and worst shot compared by release, elbow, arc and entry angle, and a written coach report" />
+      <div class="scope" id="heroScope">
+        <div class="scope-img">
+          <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
+                 poster="assets/img/shot-track-poster.jpg"
+                 aria-label="A real shot on an outdoor court. The skeleton tracks the shooter and the ball's path draws itself in as the shot goes in.">
+            <source src="assets/video/shot-track.mp4" type="video/mp4" />
+          </video>
         </div>
-        <span class="device-pill"><span class="dot" aria-hidden="true"></span>AFTER ONE SESSION</span>
+
+        <span class="corner tl"></span><span class="corner tr"></span>
+        <span class="corner bl"></span><span class="corner br"></span>
+
+        <div class="scope-tag">
+          <span class="dot" aria-hidden="true"></span>TRACKING LIVE
+        </div>
       </div>
     </div>
 
