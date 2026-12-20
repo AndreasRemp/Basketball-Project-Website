@@ -247,28 +247,67 @@
 <!-- ============ THE APP ============ -->
 <section class="section app" id="app">
   <div class="wrap">
-    <div class="app-grid">
-      <div class="app-copy" data-reveal>
-        <p class="eyebrow">On the phone</p>
-        <h2 class="h2">The same pipeline,<br>in your pocket.</h2>
-        <p class="lead">
-          A mobile build is in testing. It works through a whole session rather than a
-          single shot, calls each attempt as you take it, and ends with your averages
-          and a written report.
-        </p>
-        <ul class="tick-list">
-          <li>Made or miss called automatically, shot by shot</li>
-          <li>A spoken cue during the session, every shot or every fifth</li>
-          <li>Session averages checked against the range the app aims for</li>
-          <li>Your best and worst rep, with the angles that separate them</li>
-        </ul>
-        <p class="app-note">Screenshots from the build in testing</p>
+    <div class="seq" id="seq">
+
+      <div class="seq-stage">
+        <div class="seq-phone">
+          <div class="seq-screens">
+            <img class="is-on" data-screen="0" src="assets/img/app-screen.jpg" width="700" height="1320"
+                 alt="The app home screen showing a recent session scored 73 overall, the best and worst shot compared by release, elbow, arc and entry angle, and a written coach report" loading="lazy" decoding="async" />
+            <img data-screen="1" src="assets/img/flow-1.jpg" width="560" height="1160"
+                 alt="The app home screen with Start Session, Session History, Account and Settings" loading="lazy" decoding="async" />
+            <img data-screen="2" src="assets/img/flow-2.jpg" width="560" height="1168"
+                 alt="Session setup: where to place the phone, shooting hand, how often feedback is spoken, a voice feedback toggle and a maximum shot count" loading="lazy" decoding="async" />
+            <img data-screen="3" src="assets/img/flow-3.jpg" width="560" height="1131"
+                 alt="Session results: shooting percentage, counts of made, missed and unsure shots, and average release, entry, elbow and knee angles each marked against an ideal range" loading="lazy" decoding="async" />
+            <img data-screen="4" src="assets/img/flow-4.jpg" width="560" height="1139"
+                 alt="Best versus worst shot compared by release, elbow, knee and entry angle, followed by a written coach report and a list of recommended drills" loading="lazy" decoding="async" />
+          </div>
+        </div>
+        <p class="seq-caption">Screenshots from the build in testing</p>
       </div>
 
-      <div class="app-shot" data-reveal data-delay="1">
-        <img src="assets/img/app-screen.jpg" width="700" height="1320"
-             alt="The Shootalyze app home screen showing a recent session scored 73 overall, a best and worst shot compared by release, elbow, arc and entry angle, and a written coach report" loading="lazy" decoding="async" />
+      <div class="seq-flow">
+        <div class="seq-intro" data-seq-step="0">
+          <p class="eyebrow">On the phone</p>
+          <h2 class="h2">The same pipeline,<br>in your pocket.</h2>
+          <p class="lead">
+            A mobile build is in testing. It works through a whole session rather than a
+            single shot, calls each attempt as you take it, and ends with your averages
+            and a written report.
+          </p>
+          <ul class="tick-list">
+            <li>Made or miss called automatically, shot by shot</li>
+            <li>A spoken cue during the session, every shot or every fifth</li>
+            <li>Session averages checked against the range the app aims for</li>
+            <li>Your best and worst rep, with the angles that separate them</li>
+          </ul>
+        </div>
+
+        <ol class="seq-steps">
+          <li class="seq-step" data-seq-step="1">
+            <span class="seq-idx">01</span>
+            <h3>Start a session</h3>
+            <p>Open it and go. Past sessions and their reports stay behind the same screen.</p>
+          </li>
+          <li class="seq-step" data-seq-step="2">
+            <span class="seq-idx">02</span>
+            <h3>Set up the shot</h3>
+            <p>Where to stand the phone, which hand you shoot with, how often you want a spoken cue, and how many shots.</p>
+          </li>
+          <li class="seq-step" data-seq-step="3">
+            <span class="seq-idx">03</span>
+            <h3>See the session</h3>
+            <p>Shooting percentage, makes and misses, and your average angles each checked against a target range.</p>
+          </li>
+          <li class="seq-step" data-seq-step="4">
+            <span class="seq-idx">04</span>
+            <h3>Read the coaching</h3>
+            <p>Best rep against worst, what to fix first, and the drills that follow from it.</p>
+          </li>
+        </ol>
       </div>
+
     </div>
 
     <figure class="app-live" data-reveal>
@@ -283,36 +322,6 @@
       </figcaption>
     </figure>
 
-    <ol class="flow-grid">
-      <li class="flow-step" data-reveal>
-        <span class="flow-idx">01</span>
-        <img src="assets/img/flow-1.jpg" width="560" height="1160"
-             alt="The app home screen with Start Session, Session History, Account and Settings" loading="lazy" decoding="async" />
-        <h3>Start a session</h3>
-        <p>Open it and go. Past sessions and their reports stay behind the same screen.</p>
-      </li>
-      <li class="flow-step" data-reveal data-delay="1">
-        <span class="flow-idx">02</span>
-        <img src="assets/img/flow-2.jpg" width="560" height="1168"
-             alt="Session setup: where to place the phone, shooting hand, how often feedback is spoken, a voice feedback toggle and a maximum shot count" loading="lazy" decoding="async" />
-        <h3>Set up the shot</h3>
-        <p>Where to stand the phone, which hand you shoot with, how often you want a spoken cue, and how many shots.</p>
-      </li>
-      <li class="flow-step" data-reveal data-delay="2">
-        <span class="flow-idx">03</span>
-        <img src="assets/img/flow-3.jpg" width="560" height="1131"
-             alt="Session results: shooting percentage, counts of made, missed and unsure shots, and average release, entry, elbow and knee angles each marked against an ideal range" loading="lazy" decoding="async" />
-        <h3>See the session</h3>
-        <p>Shooting percentage, makes and misses, and your average angles each checked against a target range.</p>
-      </li>
-      <li class="flow-step" data-reveal data-delay="3">
-        <span class="flow-idx">04</span>
-        <img src="assets/img/flow-4.jpg" width="560" height="1139"
-             alt="Best versus worst shot compared by release, elbow, knee and entry angle, followed by a written coach report and a list of recommended drills" loading="lazy" decoding="async" />
-        <h3>Read the coaching</h3>
-        <p>Best rep against worst, what to fix first, and the drills that follow from it.</p>
-      </li>
-    </ol>
   </div>
 </section>
 

@@ -367,6 +367,51 @@ function initScopeParallax() {
   }, { passive: true });
 }
 
+/* ---------- App section: pinned screen sequence ----------
+   Each block in the scrolling column names the screen it belongs to. The
+   phone shows whichever block is nearest the middle of the viewport, so the
+   screen and the words about it are always on screen together. */
+function initSequence() {
+  const seq = $("#seq");
+  if (!seq) return;
+
+  const blocks = $$("[data-seq-step]", seq);
+  const screens = $$(".seq-screens img", seq);
+  if (!blocks.length || !screens.length) return;
+
+  let current = null;
+
+  function show(key) {
+    if (key === current) return;
+    current = key;
+    screens.forEach(s => s.classList.toggle("is-on", s.dataset.screen === key));
+    blocks.forEach(b => {
+      // the intro block owns screen 0 but is not a numbered step, so it
+      // never takes the active treatment
+      const isStep = b.classList.contains("seq-step");
+      b.classList.toggle("is-active", isStep && b.dataset.seqStep === key);
+    });
+  }
+
+  if (!("IntersectionObserver" in window)) {
+    show("4");
+    blocks.forEach(b => b.classList.add("is-active"));
+    return;
+  }
+
+  // A narrow band across the middle of the viewport: whichever block sits in
+  // it owns the phone. Tracking the band rather than "most visible" avoids
+  // the screen flicking back and forth between two adjacent steps.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) show(e.target.dataset.seqStep);
+    });
+  }, { rootMargin: "-48% 0px -48% 0px", threshold: 0 });
+
+  blocks.forEach(b => io.observe(b));
+  show("0");
+}
+
 /* ---------- Boot ---------- */
 renderDemo();
 initDemoVideo();
@@ -377,3 +422,4 @@ initReveal();
 initAccordion();
 initTilt();
 initScopeParallax();
+initSequence();

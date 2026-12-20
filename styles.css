@@ -493,22 +493,118 @@ h1 .line:last-child{
   -webkit-mask-image:none;mask-image:none;
 }
 
-/* ---------- The app ---------- */
-.app-grid{
-  display:grid;grid-template-columns:1.05fr 0.95fr;
-  gap:clamp(30px,5vw,72px);align-items:center;
+/* ---------- The app: scroll-pinned screen sequence ----------
+   One phone, pinned beside the copy, swapping screens as each step passes
+   the middle of the viewport. Replaces the old static phone plus a row of
+   four thumbnails: same real screenshots, but the sequence is now shown
+   rather than described, and only one phone appears in the section. */
+.seq{
+  display:grid;grid-template-columns:0.95fr 1fr;
+  gap:clamp(30px,5vw,64px);
+  align-items:start;
 }
-.app-copy .h2{margin-top:0;}
-.app-note{
-  margin:26px 0 0;
-  font-family:var(--mono);font-size:11px;letter-spacing:0.14em;
+
+.seq-stage{
+  position:sticky;
+  top:var(--header-h);
+  /* full viewport column so the phone sits centred while the copy scrolls
+     past it, rather than clinging to the top edge */
+  height:calc(100vh - var(--header-h));
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+}
+
+.seq-phone{
+  position:relative;
+  width:min(360px,92%);
+  aspect-ratio:560 / 1143;
+  padding:9px;
+  border-radius:34px;
+  background:#05080f;
+  border:1px solid var(--stroke2);
+  box-shadow:var(--shadow-lg);
+}
+
+.seq-screens{
+  position:relative;width:100%;height:100%;
+  border-radius:26px;overflow:hidden;background:#000;
+}
+.seq-screens img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  /* the five captures differ by about 3% in ratio; contain keeps every
+     screen whole instead of cropping a header or a report off an edge */
+  object-fit:contain;
+  opacity:0;transform:scale(1.015);
+  transition:opacity .55s var(--ease),transform .55s var(--ease);
+}
+.seq-screens img.is-on{opacity:1;transform:none;}
+
+.seq-caption{
+  margin:0;text-align:center;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:0.14em;
   text-transform:uppercase;color:var(--faint);
 }
-.app-shot{display:flex;justify-content:center;}
-.app-shot img{
-  width:100%;max-width:330px;height:auto;
-  border-radius:26px;
-  box-shadow:var(--shadow-lg);
+
+.seq-intro .h2{margin-top:0;}
+
+.seq-steps{
+  list-style:none;margin:clamp(26px,4vw,52px) 0 0;padding:0 0 0 38px;
+  /* a rail down the sequence, so the scroll distance each step needs reads
+     as a track being walked rather than as empty page */
+  position:relative;
+}
+.seq-steps::before{
+  content:'';position:absolute;left:5px;top:10px;bottom:10px;width:1px;
+  background:linear-gradient(180deg,transparent,var(--stroke) 8%,var(--stroke) 92%,transparent);
+}
+.seq-step{
+  /* each step needs its own stretch of scroll, otherwise all four sit in
+     the detection band at once and the phone cannot track them */
+  min-height:44vh;
+  position:relative;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:clamp(18px,2.4vw,26px) 0;
+  opacity:.38;
+  transition:opacity .45s var(--ease);
+}
+.seq-step::before{
+  content:'';position:absolute;left:-37px;top:50%;margin-top:-5px;
+  width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:1px solid var(--stroke2);
+  transition:background .45s var(--ease),border-color .45s var(--ease),box-shadow .45s var(--ease);
+}
+.seq-step.is-active{opacity:1;}
+.seq-step.is-active::before{
+  background:var(--accent);border-color:var(--accent);
+  box-shadow:0 0 0 5px rgba(255,138,42,0.16);
+}
+.seq-idx{
+  display:block;margin-bottom:10px;
+  font-family:var(--mono);font-size:11.5px;letter-spacing:0.2em;
+  color:var(--faint);
+  transition:color .45s var(--ease);
+}
+.seq-step.is-active .seq-idx{color:var(--accent);}
+.seq-step h3{font-size:clamp(19px,2.1vw,23px);margin-bottom:9px;letter-spacing:-0.02em;}
+.seq-step p{margin:0;color:var(--muted);font-size:15.5px;max-width:48ch;}
+
+@media(max-width:860px){
+  .seq{grid-template-columns:1fr;gap:26px;}
+  /* phone pins to the top of the viewport and shrinks, so the steps still
+     read against the screen they describe on a narrow display */
+  .seq-stage{
+    position:sticky;top:calc(var(--header-h) + 8px);
+    z-index:2;order:-1;
+    padding-bottom:10px;
+    background:linear-gradient(180deg,var(--bg) 72%,transparent);
+  }
+  .seq-phone{width:min(190px,52%);}
+  .seq-stage{height:auto;}
+  .seq-step{min-height:0;}
+  .seq-steps{padding-left:30px;}
+  .seq-step::before{left:-29px;}
+  .seq-caption{display:none;}
+  .seq-step{opacity:1;}
 }
 /* Live in-session capture. Landscape, so it gets its own full width band
    rather than being squeezed into the portrait column above. */
@@ -530,46 +626,6 @@ h1 .line:last-child{
   display:block;margin-top:7px;
   font-family:var(--mono);font-size:10.5px;letter-spacing:0.1em;text-transform:uppercase;
   color:var(--faint);
-}
-
-.flow-grid{
-  list-style:none;margin:clamp(18px,2.6vw,28px) 0 0;padding:0;
-  display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
-}
-.flow-step{
-  display:flex;flex-direction:column;
-  padding:18px 18px 22px;
-  border:1px solid var(--stroke);border-radius:var(--radius);
-  background:linear-gradient(180deg,rgba(255,255,255,0.04),transparent 120%),rgba(15,23,40,0.6);
-}
-.flow-idx{
-  display:block;margin-bottom:13px;
-  font-family:var(--mono);font-size:11.5px;letter-spacing:0.2em;color:var(--accent);
-}
-.flow-step img{
-  width:100%;height:auto;margin-bottom:16px;
-  border:1px solid var(--stroke);border-radius:12px;
-  background:#000;
-}
-.flow-step h3{font-size:16.5px;margin-bottom:8px;letter-spacing:-0.02em;}
-.flow-step p{margin:0;color:var(--muted);font-size:14px;}
-
-@media(max-width:1000px){
-  .flow-grid{grid-template-columns:1fr 1fr;}
-}
-
-@media(max-width:820px){
-  .app-grid{grid-template-columns:1fr;}
-  .app-shot{order:-1;}
-  .app-shot img{max-width:290px;}
-}
-
-@media(max-width:600px){
-  .flow-grid{grid-template-columns:1fr;}
-  /* full-width phone screenshots would dominate the page on one column */
-  .flow-step img{max-width:260px;align-self:center;}
-  .flow-step{align-items:flex-start;}
-  .flow-step img{margin-left:auto;margin-right:auto;}
 }
 
 /* ---------- Who it's for ---------- */
