@@ -412,6 +412,22 @@ function initSequence() {
   show("0");
 }
 
+/* ---------- Hero clip ----------
+   It loops, so it is motion nobody asked for: hold it on the poster frame
+   when the system asks for reduced motion. The arc is already drawn there,
+   so the still carries the same point as the loop. */
+function initHeroVideo() {
+  const v = $("#heroVideo");
+  if (!v) return;
+  if (prefersReduced) {
+    v.removeAttribute("autoplay");
+    v.pause();
+    return;
+  }
+  const play = v.play();
+  if (play && play.catch) play.catch(() => {});
+}
+
 /* ---------- Drag-to-compare wipe ----------
    The range input is the source of truth, so dragging, clicking and the
    arrow keys all work without separate pointer handling. */
@@ -437,3 +453,4 @@ initTilt();
 initScopeParallax();
 initSequence();
 initCompare();
+initHeroVideo();

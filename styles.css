@@ -332,18 +332,7 @@ h1 .line:last-child{
 .corner.br{bottom:14px;right:14px;border-left:0;border-top:0;border-radius:0 0 6px 0;transform:translate(-6px,-6px);}
 .is-loaded .corner{opacity:1;transform:translate(0,0);}
 
-.scan{
-  position:absolute;left:12px;right:12px;height:2px;top:12px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,rgba(255,138,42,.85),transparent);
-  opacity:0;
-}
-.is-loaded .scan{animation:scan 3.6s linear 1s infinite;}
-@keyframes scan{
-  0%{top:12px;opacity:0;}
-  12%{opacity:1;}
-  80%{opacity:1;}
-  100%{top:calc(100% - 14px);opacity:0;}
-}
+
 
 .scope-tag{
   position:absolute;left:26px;bottom:26px;
@@ -989,7 +978,6 @@ h1 .line:last-child{
     transition-duration:.2s !important;
   }
   [data-rise],[data-reveal],.metric-row,.corner{opacity:1 !important;transform:none !important;}
-  .scan{display:none;}
   .feedback-text{max-height:none;-webkit-mask-image:none;mask-image:none;}
 }
 
