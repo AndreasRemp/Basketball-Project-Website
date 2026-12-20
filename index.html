@@ -63,49 +63,61 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="wrap hero-grid">
+  <!-- The court fills the viewport and the copy sits on it. The clip was a
+       boxed panel beside the text before, which made the strongest asset on
+       the page compete with the headline instead of carrying it. -->
+  <div class="hero-media" aria-hidden="true">
+    <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
+           poster="assets/img/shot-track-poster.jpg">
+      <source src="assets/video/shot-track.mp4" type="video/mp4" />
+    </video>
+    <span class="hero-scrim"></span>
+  </div>
 
-    <div class="hero-copy">
-      <span class="badge" data-rise="1">
-        <span class="badge-dot" aria-hidden="true"></span>PRE-LAUNCH
+  <div class="wrap hero-inner">
+    <span class="badge" data-rise="1">
+      <span class="badge-dot" aria-hidden="true"></span>PRE-LAUNCH
+    </span>
+
+    <h1>
+      <span class="line" data-rise="2">Stop guessing</span>
+      <span class="line" data-rise="3">why it missed.</span>
+    </h1>
+
+    <p class="hero-sub" data-rise="4">
+      Film a session on your phone. Shootalyze measures every shot, speaks the
+      result and the fix back while you are still shooting, and ends with the
+      one change worth making.
+    </p>
+
+    <div class="hero-actions" data-rise="5">
+      <a class="btn btn-primary waitlist-link" href="#" target="_blank" rel="noreferrer">
+        Get early access
+        <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="btn btn-ghost" href="#output">See real output</a>
+    </div>
+
+    <p class="hero-voice" data-rise="5">
+      <span class="hero-voice-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 9v6M8.5 5.5v13M13 8v8M17.5 3v18M21.5 10v4"/>
+        </svg>
       </span>
+      Spoken feedback after every attempt, so you never stop to read a screen
+    </p>
+  </div>
 
-      <h1>
-        <span class="line" data-rise="2">Stop guessing</span>
-        <span class="line" data-rise="3">why it missed.</span>
-      </h1>
-
-      <p class="hero-sub" data-rise="4">
-        Film a session on your phone. Shootalyze measures every shot, speaks the
-        result and the fix back to you while you are still shooting, and ends with
-        the one change worth making.
-      </p>
-
-      <div class="hero-actions" data-rise="5">
-        <a class="btn btn-primary waitlist-link" href="#" target="_blank" rel="noreferrer">
-          Get early access
-          <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        <a class="btn btn-ghost" href="#output">See real output</a>
-      </div>
-
-      <p class="hero-voice" data-rise="5">
-        <span class="hero-voice-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M4 9v6M8.5 5.5v13M13 8v8M17.5 3v18M21.5 10v4"/>
-          </svg>
-        </span>
-        Spoken feedback after every attempt, so you never stop to read a screen
-      </p>
-
-      <div class="hero-stats" data-rise="6">
+  <div class="hero-foot" data-rise="6">
+    <div class="wrap hero-foot-inner">
+      <span class="tracking-pill"><span class="dot" aria-hidden="true"></span>TRACKING LIVE</span>
+      <div class="hero-stats">
         <div class="hstat">
-          <span class="hstat-num" data-count="57" data-suffix="°">0</span>
+          <span class="hstat-num" data-count="57" data-suffix="&deg;">0</span>
           <span class="hstat-label">release angle</span>
         </div>
         <div class="hstat">
-          <span class="hstat-num" data-count="175" data-suffix="°">0</span>
+          <span class="hstat-num" data-count="175" data-suffix="&deg;">0</span>
           <span class="hstat-label">elbow at release</span>
         </div>
         <div class="hstat">
@@ -113,42 +125,8 @@
           <span class="hstat-label">release height</span>
         </div>
       </div>
-      <!-- These three come from the shot broken down in #output, not from the
-           clip playing beside them. Said plainly, because unlabelled numbers
-           next to a video read as that video's numbers. -->
-      <a class="hstat-source" href="#output" data-rise="6">From the shot broken down below</a>
+      <a class="hstat-source" href="#output">From the shot broken down below</a>
     </div>
-
-    <div class="hero-visual" data-rise="4">
-      <div class="scope" id="heroScope">
-        <div class="scope-img">
-          <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
-                 poster="assets/img/shot-track-poster.jpg"
-                 aria-label="A real shot on an outdoor court. The skeleton tracks the shooter and the ball's path draws itself in as the shot goes in.">
-            <source src="assets/video/shot-track.mp4" type="video/mp4" />
-          </video>
-        </div>
-
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-
-        <div class="scope-tag">
-          <span class="dot" aria-hidden="true"></span>TRACKING LIVE
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="hero-cue">
-    <a class="scroll-cue" href="#problem">
-      <span>More below</span>
-      <span class="scroll-cue-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 4v13M5.5 11.5 12 18l6.5-6.5"/>
-        </svg>
-      </span>
-    </a>
   </div>
 </section>
 
@@ -615,6 +593,8 @@
             <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
         </div>
+        <img class="cta-figure" src="assets/img/presentation.jpg" width="452" height="807"
+             alt="A player studying his own release trajectory and joint angle charts" loading="lazy" decoding="async" />
       </div>
     </div>
   </div>

@@ -342,28 +342,26 @@ function initTilt() {
   });
 }
 
-/* ---------- Hero parallax on the scope ---------- */
-function initScopeParallax() {
-  const scope = $("#heroScope");
-  if (!scope || prefersReduced || window.matchMedia("(pointer: coarse)").matches) return;
+/* ---------- Hero: footage drifts slower than the page ----------
+   Replaces the pointer parallax that moved the old boxed clip. On a
+   full-bleed hero a scroll-linked drift reads as depth; a cursor-linked one
+   just wobbles. */
+function initHeroParallax() {
+  const media = document.querySelector(".hero-media video");
+  const hero = document.querySelector(".hero");
+  if (!media || !hero || prefersReduced) return;
 
-  let tx = 0, ty = 0, cx = 0, cy = 0, raf = null;
-
-  function frame() {
-    cx += (tx - cx) * 0.08;
-    cy += (ty - cy) * 0.08;
-    scope.style.transform = `translate3d(${cx.toFixed(2)}px, ${cy.toFixed(2)}px, 0)`;
-    const settled = Math.abs(tx - cx) < 0.05 && Math.abs(ty - cy) < 0.05;
-    raf = settled ? null : requestAnimationFrame(frame);
+  let raf = null;
+  function update() {
+    raf = null;
+    const y = window.scrollY;
+    if (y > hero.offsetHeight) return;          // nothing to do once it is past
+    media.style.transform = `translate3d(0, ${(y * 0.18).toFixed(1)}px, 0) scale(1.06)`;
   }
-
-  window.addEventListener("pointermove", (e) => {
-    // The .scope CSS transition used to smooth this, which meant every mouse
-    // move retargeted a 500ms ease and the frame trailed the cursor. The
-    // transition is gone; this lerp does the smoothing per frame instead.
-    tx = (e.clientX / window.innerWidth - 0.5) * 8;
-    ty = (e.clientY / window.innerHeight - 0.5) * 8;
-    if (raf === null) raf = requestAnimationFrame(frame);
+  media.style.willChange = "transform";
+  media.style.transform = "scale(1.06)";
+  window.addEventListener("scroll", () => {
+    if (raf === null) raf = requestAnimationFrame(update);
   }, { passive: true });
 }
 
@@ -450,7 +448,7 @@ initNavMenu();
 initReveal();
 initAccordion();
 initTilt();
-initScopeParallax();
+initHeroParallax();
 initSequence();
 initCompare();
 initHeroVideo();
