@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4" />
+<link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
 
@@ -140,22 +140,49 @@
     </div>
 
     <div class="hero-visual" data-rise="2">
-      <div class="scope" id="heroScope">
-        <div class="scope-img">
-          <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
-                 poster="assets/img/shot-track-poster.jpg"
-                 aria-label="A real shot on an outdoor court. The skeleton tracks the shooter and the ball's path draws itself in as the shot goes in.">
-            <source src="assets/video/shot-track.mp4" type="video/mp4" />
-          </video>
+      <!-- The phone on its tripod is the setup the subhead describes: put it
+           down on the sideline and shoot. The tripod is deliberately undersized
+           against the phone, which is how the small sideline ones actually look
+           and reads better than a correctly scaled one would.
+           The parallax id moved up to the rig so the phone and the tripod drift
+           together; on the phone alone the tripod stayed put and the two came
+           apart. -->
+      <div class="rig" id="heroScope">
+        <div class="scope">
+          <div class="scope-img">
+            <video id="heroVideo" muted loop playsinline autoplay preload="metadata"
+                   poster="assets/img/shot-track-poster.jpg"
+                   aria-label="A real shot on an outdoor court. The skeleton tracks the shooter and the ball's path draws itself in as the shot goes in.">
+              <source src="assets/video/shot-track.mp4" type="video/mp4" />
+            </video>
+          </div>
+
+          <span class="corner tl"></span><span class="corner tr"></span>
+          <span class="corner bl"></span><span class="corner br"></span>
+          <span class="scan" aria-hidden="true"></span>
+
+          <div class="scope-tag">
+            <span class="dot" aria-hidden="true"></span>TRACKING LIVE
+          </div>
+
+          <span class="ph-cam" aria-hidden="true"></span>
+          <span class="ph-btn ph-btn-a" aria-hidden="true"></span>
+          <span class="ph-btn ph-btn-b" aria-hidden="true"></span>
         </div>
 
-        <span class="corner tl"></span><span class="corner tr"></span>
-        <span class="corner bl"></span><span class="corner br"></span>
-        <span class="scan" aria-hidden="true"></span>
-
-        <div class="scope-tag">
-          <span class="dot" aria-hidden="true"></span>TRACKING LIVE
-        </div>
+        <svg class="tripod" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
+          <!-- back leg first, darker, so it reads as sitting behind the others -->
+          <path class="tp-leg tp-back" d="M80 42 L80 92" />
+          <path class="tp-leg" d="M80 41 L38 97" />
+          <path class="tp-leg" d="M80 41 L122 97" />
+          <circle class="tp-foot tp-back" cx="80" cy="93" r="3.4" />
+          <circle class="tp-foot" cx="37" cy="98" r="3.8" />
+          <circle class="tp-foot" cx="123" cy="98" r="3.8" />
+          <rect class="tp-column" x="75.5" y="27" width="9" height="18" rx="3.5" />
+          <circle class="tp-head" cx="80" cy="24" r="9.5" />
+          <circle class="tp-dot" cx="80" cy="24" r="3.2" />
+          <rect class="tp-plate" x="62" y="2" width="36" height="13" rx="4" />
+        </svg>
       </div>
     </div>
 
@@ -719,6 +746,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>
