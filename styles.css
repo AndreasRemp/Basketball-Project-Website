@@ -1446,3 +1446,14 @@ h1 .line:last-child{
    junction between them is tightened from the standard section rhythm. */
 #problem{padding-bottom:clamp(30px,3vw,46px);}
 #output{padding-top:clamp(32px,3.2vw,50px);}
+
+/* Standalone links sat at 18-20px tall, under the 24px minimum target size.
+   Links inside a sentence are exempt from that rule, so the waitlist link in
+   the voices line is left alone; these are not, they sit on their own.
+   Padding only, and no display change: .source-link is already block, and
+   setting inline-block on it broke the line it sits on. */
+.source-link,
+.link-btn,
+.voice-invite-link{
+  padding-block:5px;
+}
