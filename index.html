@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=9" />
+<link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
 
@@ -241,8 +241,8 @@
   <div class="wrap">
     <div class="problem-grid">
       <div data-reveal>
-        <p class="eyebrow">The gap</p>
-        <h2 class="h2">Replay shows you<br><em>that</em> it missed.<br>Not <em>why</em>.</h2>
+        <p class="eyebrow">What replay leaves out</p>
+        <h2 class="h2">Find the reason <br><em>why</em> you miss.</h2>
         <figure class="compare-shot" id="compareShot" data-reveal>
           <div class="cs-frame">
             <img class="cs-base" src="assets/img/hero-plain.jpg?v=4" width="1200" height="675"
@@ -266,8 +266,8 @@
       </div>
       <div class="problem-side" data-reveal data-delay="1">
         <p>
-          You can watch the same clip twenty times and still be guessing. "Shoot it flatter"
-          is an opinion. 57 degrees is a measurement.
+          You can watch the same clip twenty times and still be guessing. "Shoot it
+          flatter" is an opinion. A measured angle is not.
         </p>
         <p>
           The variables that decide a make from a miss are angles, and angles are exactly
@@ -278,6 +278,22 @@
           <li>An elbow that never fully extends</li>
           <li>An entry angle too steep to repeat</li>
         </ul>
+
+        <!-- The column ran out of content 345px before the slider beside it
+             did, which left the corner of the section empty. This says what
+             the five measurements are, in plain words: it is the answer to the
+             headline's question, and it is scope rather than data, so it does
+             not restate the single shot broken down in #output. -->
+        <div class="measures">
+          <p class="measures-head">What it measures, every shot</p>
+          <dl>
+            <div><dt>Release angle</dt><dd>How steeply the ball leaves your hand</dd></div>
+            <div><dt>Entry angle</dt><dd>How steeply it drops into the rim</dd></div>
+            <div><dt>Elbow at release</dt><dd>Whether the arm finishes extended</dd></div>
+            <div><dt>Knee at release</dt><dd>Whether the legs finish the shot</dd></div>
+            <div><dt>Release height</dt><dd>How high the ball leaves your hand</dd></div>
+          </dl>
+        </div>
       </div>
     </div>
   </div>
@@ -747,6 +763,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=9"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
