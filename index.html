@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=6" />
+<link rel="stylesheet" href="styles.css?v=7" />
 </head>
 <body>
 
@@ -155,15 +155,30 @@
                    aria-label="A real shot on an outdoor court. The skeleton tracks the shooter and the ball's path draws itself in as the shot goes in.">
               <source src="assets/video/shot-track.mp4" type="video/mp4" />
             </video>
+
+            <div class="scope-tag">
+              <span class="dot" aria-hidden="true"></span>TRACKING LIVE
+            </div>
+            <!-- The app's own session HUD, rebuilt over the clip: the shot
+                 counter and the verdict the app calls out loud. Both describe
+                 this clip and nothing else. The angle readouts the app shows
+                 beside them are not here, because the numbers for this shot are
+                 not ours to state: the breakdown in #output is a different shot,
+                 in a gym, and putting its 57 and 175 on this one would be a
+                 fabrication of exactly the kind the rest of the page avoids. -->
+            <div class="hud hud-count" aria-hidden="true">
+              <img src="assets/img/ball.png?v=4" width="256" height="256" alt="" />
+              <span>1 shot</span>
+            </div>
+            <div class="hud hud-verdict" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
+              Made
+            </div>
           </div>
 
           <span class="corner tl"></span><span class="corner tr"></span>
           <span class="corner bl"></span><span class="corner br"></span>
           <span class="scan" aria-hidden="true"></span>
-
-          <div class="scope-tag">
-            <span class="dot" aria-hidden="true"></span>TRACKING LIVE
-          </div>
 
           <!-- The hardware that makes a dark rectangle read as a handset:
                earpiece slot and lens on the short edge that is the phone's
@@ -753,6 +768,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=6"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

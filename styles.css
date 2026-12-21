@@ -452,6 +452,9 @@ h1 .line:last-child{
 }
 
 .scope-img{
+  /* the session HUD is positioned against this, so it has to establish
+     the containing block; against the body its offsets landed on the bezel */
+  position:relative;
   border-radius:17px;overflow:hidden;
   background:#0b1220;
   /* the court footage is 16:9; cover fills the frame edge to edge so the
@@ -489,12 +492,13 @@ h1 .line:last-child{
 }
 
 .scope-tag{
-  position:absolute;left:26px;bottom:26px;
+  position:absolute;left:3.6%;bottom:5.5%;
   display:flex;align-items:center;gap:8px;
-  padding:8px 14px;border-radius:999px;
-  background:rgba(7,11,20,0.86);backdrop-filter:blur(8px);
+  padding:6px 13px;border-radius:999px;
+  background:rgba(7,11,20,0.86);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
   border:1px solid rgba(255,138,42,0.32);
-  font-family:var(--mono);font-size:11px;letter-spacing:0.14em;color:var(--accent2);
+  font-family:var(--mono);font-size:clamp(9px,.76vw,11px);letter-spacing:0.14em;color:var(--accent2);
 }
 .scope-tag .dot{width:6px;height:6px;border-radius:50%;background:var(--good);animation:pulse 2.4s infinite;}
 
@@ -1369,4 +1373,35 @@ h1 .line:last-child{
 
 @media (max-width:760px){
   .tripod{width:88px;}
+}
+
+/* ---------- Session HUD ---------- */
+/* The app's own in-session chips, rebuilt over the clip so the hero shows the
+   live view rather than a bare video. Sized off the screen width so they hold
+   their proportions when the phone shrinks. Both land as the shot does. */
+.hud{
+  position:absolute;z-index:2;
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(8,11,18,0.76);
+  -webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:0 2px 14px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.08);
+  font-size:clamp(11px,1.05vw,14px);font-weight:700;letter-spacing:-0.01em;
+  color:var(--text);
+  opacity:0;
+}
+.hud-count{top:5.5%;left:3.6%;}
+.hud-count img{width:1.35em;height:1.35em;display:block;object-fit:contain;}
+.hud-verdict{top:5.5%;right:3.6%;color:var(--good);}
+.hud-verdict svg{width:.95em;height:.95em;display:block;}
+
+/* The counter is there from the start; the verdict lands with the ball, on the
+   same beat as the frame's green pulse. */
+.is-loaded .hud-count{animation:hud-in .5s var(--ease) calc(var(--seq,0s) + .75s) forwards;}
+.is-loaded .hud-verdict{animation:hud-pop .55s cubic-bezier(.3,1.5,.5,1) calc(var(--seq,0s) + 1.12s) forwards;}
+@keyframes hud-in{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:translateY(0);}}
+@keyframes hud-pop{from{opacity:0;transform:scale(.72);}to{opacity:1;transform:scale(1);}}
+
+@media (prefers-reduced-motion: reduce){
+  .hud{opacity:1 !important;animation:none !important;transform:none !important;}
 }
