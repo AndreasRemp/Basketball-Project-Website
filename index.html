@@ -23,24 +23,10 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css" />
+<link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
 
-<!-- The opening lockup. It is the same mark and wordmark the header carries,
-     shown large and centred for a beat and then flown into the header, so the
-     first thing on screen says basketball before a single word is read. It
-     covers nothing it would block: there is no backdrop, the hero is already
-     behind it, and the header brand is simply hidden until it lands. Removed
-     outright under reduced motion, and skipped on repeat visits in a session.
-     Positioned and scaled from the real header brand's own box in app.js, so
-     it lands exactly on it at any width. -->
-<div class="intro" id="intro" aria-hidden="true">
-  <div class="intro-lockup" id="introLockup">
-    <img class="intro-mark" src="assets/img/logo-mark.png" alt="" width="288" height="288" />
-    <span class="intro-word">Shootalyze</span>
-  </div>
-</div>
 
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -91,6 +77,20 @@
           stroke-linecap="round" stroke-dasharray="2 15" />
     <circle class="hero-arc-ball" r="7" fill="currentColor" />
   </svg>
+
+  <!-- The name, set across the full width directly under the menu, with the
+       second letter standing in as a real basketball from the app's own mark.
+       It arrives bright, then falls back to a watermark so it reads as part of
+       the background rather than a second headline competing with the first.
+       aria-hidden: the header already announces the brand once, and a screen
+       reader does not need it spelled out letter by letter. -->
+  <div class="bband" aria-hidden="true">
+    <div class="wrap bband-row">
+      <span>S</span><span>H</span>
+      <img class="bband-ball" src="assets/img/ball.png" width="256" height="256" alt="" />
+      <span>O</span><span>T</span><span>A</span><span>L</span><span>Y</span><span>Z</span><span>E</span>
+    </div>
+  </div>
 
   <div class="wrap hero-grid">
 
@@ -718,6 +718,6 @@
   </div>
 </footer>
 
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

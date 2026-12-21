@@ -86,72 +86,6 @@ function countUp(node, target, { suffix = "", decimals = 0, duration = 1200 } = 
   requestAnimationFrame(frame);
 }
 
-/* ---------- Opening lockup ---------- */
-/* The mark and wordmark start large and centred over the hero, then fly into
-   the header and become the real brand. It is measured from the header brand's
-   own box rather than positioned by hand, so it lands on it exactly at any
-   width. Nothing is covered or blocked while it runs: the hero is live behind
-   it and only the header brand is held back, so the swap costs no layout shift.
-
-   Skipped outright when the visitor has asked for less motion, and after the
-   first page of a visit, because a brand animation on every navigation stops
-   being a welcome and becomes a toll. */
-function initIntro() {
-  const intro = $("#intro");
-  const lockup = $("#introLockup");
-  const brand = $(".brand");
-  if (!intro || !lockup || !brand) return;
-
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let alreadySeen = false;
-  try { alreadySeen = sessionStorage.getItem("shootalyze:intro") === "1"; } catch (err) { /* private mode */ }
-
-  if (reduced || alreadySeen) { intro.remove(); return; }
-  try { sessionStorage.setItem("shootalyze:intro", "1"); } catch (err) { /* private mode */ }
-
-  document.body.classList.add("has-intro", "intro-pending");
-
-  const rect = brand.getBoundingClientRect();
-  lockup.style.left = rect.left + "px";
-  lockup.style.top = rect.top + "px";
-  lockup.style.height = rect.height + "px";
-
-  // Big and centred over the hero. transform-origin is the left edge, so the
-  // horizontal offset has to account for the scaled width, not the rest width.
-  // 3.2x is the look on a desktop; on a narrow screen the lockup has to fit
-  // the viewport instead, or it hangs off both edges.
-  const scale = Math.min(3.2, (window.innerWidth * 0.82) / rect.width);
-  const startX = window.innerWidth / 2 - (rect.left + (rect.width * scale) / 2);
-  const startY = Math.min(window.innerHeight * 0.46, 430) - (rect.top + rect.height / 2);
-
-  intro.classList.add("is-running");
-  lockup.style.opacity = "0";
-  lockup.style.transform = `translate(${startX}px, ${startY}px) scale(${scale})`;
-
-  requestAnimationFrame(() => {
-    lockup.style.transition = "opacity .34s var(--ease)";
-    lockup.style.opacity = "1";
-
-    setTimeout(() => {
-      lockup.style.transition = "transform .78s cubic-bezier(.76,0,.24,1)";
-      lockup.style.transform = "translate(0px, 0px) scale(1)";
-    }, 520);
-  });
-
-  // The overlay and the real brand are the same lockup in the same place by
-  // now, so they are swapped in one frame with no fade and nothing to see.
-  const land = () => {
-    document.body.classList.remove("intro-pending");
-    intro.remove();
-  };
-  const timer = setTimeout(land, 1340);
-  // A visitor who scrolls has moved on; drop the lockup rather than fly it
-  // over content they are already reading.
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 40) { clearTimeout(timer); land(); }
-  }, { once: true, passive: true });
-}
-
 /* ---------- Hero load ---------- */
 function initHero() {
   requestAnimationFrame(() => {
@@ -510,7 +444,6 @@ function initCompare() {
 /* ---------- Boot ---------- */
 renderDemo();
 initDemoVideo();
-initIntro();
 initHero();
 initScrollChrome();
 initNavMenu();

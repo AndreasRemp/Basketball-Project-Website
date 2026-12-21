@@ -152,8 +152,8 @@ h1{font-size:clamp(44px,6.4vw,82px);line-height:1.06;}
 
 .header-inner{height:var(--header-h);display:flex;align-items:center;justify-content:space-between;gap:24px;}
 
-.brand{display:flex;align-items:center;gap:13px;font-size:26px;font-weight:800;letter-spacing:-0.04em;}
-.brand-glyph{width:40px;height:40px;display:block;object-fit:contain;flex:none;}
+.brand{display:flex;align-items:center;gap:14px;font-size:30px;font-weight:800;letter-spacing:-0.04em;}
+.brand-glyph{width:48px;height:48px;display:block;object-fit:contain;flex:none;}
 .brand.small{font-size:19px;}
 .brand.small .brand-glyph{width:26px;height:26px;}
 
@@ -249,7 +249,7 @@ h1{font-size:clamp(44px,6.4vw,82px);line-height:1.06;}
    resolved to the full 72px and left a dead band under the header before the
    badge. The hero has to fit a 798px viewport under a 72px header, so the
    whole thing is budgeted rather than padded generously. */
-.hero{position:relative;padding:clamp(26px,2.4vw,38px) 0 clamp(14px,1.5vw,20px);overflow:hidden;}
+.hero{position:relative;padding:clamp(8px,0.9vw,14px) 0 clamp(14px,1.5vw,20px);overflow:hidden;}
 
 /* --- The opening arc --- */
 .hero-arc{
@@ -307,7 +307,7 @@ h1{font-size:clamp(44px,6.4vw,82px);line-height:1.06;}
   background:rgba(255,138,42,0.11);
   color:var(--accent2);
   font-family:var(--mono);font-size:11.5px;font-weight:600;letter-spacing:0.18em;
-  margin-bottom:26px;
+  margin-bottom:16px;
 }
 .badge-dot{
   width:6px;height:6px;border-radius:50%;background:var(--accent);
@@ -380,7 +380,7 @@ h1 .line:last-child{
 }
 
 /* ---------- Scroll cue ---------- */
-.hero-cue{position:relative;display:flex;justify-content:center;margin-top:clamp(14px,1.5vw,22px);}
+.hero-cue{position:relative;display:flex;justify-content:center;margin-top:clamp(10px,1vw,15px);}
 .scroll-cue{
   display:inline-flex;align-items:center;gap:11px;
   padding:9px 17px;border-radius:999px;
@@ -1245,50 +1245,65 @@ h1 .line:last-child{
 }
 @media(max-width:820px){.cta-figure{display:none;}}
 
-/* ---------- Opening lockup ---------- */
-body.has-intro{--seq:.86s;}
-/* The element is placed and sized onto the header brand's own box by JS, then
-   animated from a large centred transform back to identity, so it lands on the
-   real brand exactly rather than at a guessed position. No backdrop and no
-   pointer capture: the hero is live behind it the whole time. */
-.intro{
-  position:fixed;inset:0;z-index:70;pointer-events:none;
-  display:none;
+/* ---------- Brand band ---------- */
+/* The name set edge to edge under the menu, with a real basketball standing in
+   for the first O. It fills the band that was empty, and it is the one thing on
+   the first screen that says basketball without the visitor having to look at
+   the clip. It arrives bright and settles to a watermark, so it never competes
+   with the headline underneath it. */
+.bband{position:relative;z-index:0;margin-bottom:clamp(6px,0.8vw,12px);}
+.bband-row{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:4px;
 }
-.intro.is-running{display:block;}
-
-.intro-lockup{
-  position:fixed;
-  display:flex;align-items:center;gap:13px;
-  font-size:26px;font-weight:800;letter-spacing:-0.04em;color:var(--text);
-  transform-origin:0 50%;
-  will-change:transform,opacity;
+.bband-row span,
+.bband-ball{
+  font-size:clamp(24px,4.1vw,56px);
+  line-height:1;
+  flex:none;
 }
-.intro-mark{
-  width:40px;height:40px;display:block;object-fit:contain;flex:none;
-  filter:drop-shadow(0 10px 30px rgba(255,138,42,.4));
-}
-.intro-word{white-space:nowrap;}
-
-/* The ball turns a little as it comes down to rest, which reads as a ball
-   rather than a logo being resized. */
-.intro.is-running .intro-mark{animation:intro-spin .72s var(--ease) forwards;}
-@keyframes intro-spin{from{transform:rotate(-26deg);}to{transform:rotate(0deg);}}
-
-.intro.is-running .intro-word{
+.bband-row span{
+  font-weight:800;letter-spacing:-0.02em;color:var(--text);
   opacity:0;
-  animation:intro-word .34s var(--ease) .04s forwards;
 }
-@keyframes intro-word{
-  from{opacity:0;transform:translateX(-10px);}
-  to{opacity:1;transform:translateX(0);}
+.bband-ball{
+  width:1em;height:1em;display:block;object-fit:contain;
+  opacity:0;
+  filter:drop-shadow(0 6px 18px rgba(255,138,42,.34));
 }
 
-/* While the lockup is in flight the header keeps the space but shows nothing,
-   so nothing shifts when the real brand takes over. */
-body.intro-pending .brand{visibility:hidden;}
+/* Letters come up, hold for a moment, then drop back to a watermark. */
+.is-loaded .bband-row span{animation:bband-letter 1.5s var(--ease) forwards;}
+@keyframes bband-letter{
+  0%{opacity:0;transform:translateY(14px);}
+  38%{opacity:.5;transform:translateY(0);}
+  100%{opacity:.1;transform:translateY(0);}
+}
+.is-loaded .bband-row span:nth-child(1){animation-delay:.04s;}
+.is-loaded .bband-row span:nth-child(2){animation-delay:.10s;}
+.is-loaded .bband-row span:nth-child(4){animation-delay:.22s;}
+.is-loaded .bband-row span:nth-child(5){animation-delay:.28s;}
+.is-loaded .bband-row span:nth-child(6){animation-delay:.34s;}
+.is-loaded .bband-row span:nth-child(7){animation-delay:.40s;}
+.is-loaded .bband-row span:nth-child(8){animation-delay:.46s;}
+.is-loaded .bband-row span:nth-child(9){animation-delay:.52s;}
+.is-loaded .bband-row span:nth-child(10){animation-delay:.58s;}
 
+/* The ball spins in, then keeps turning slowly so the band stays alive
+   without asking for attention. */
+.is-loaded .bband-ball{animation:bball-in 1.25s var(--ease) .14s forwards, bball-idle 26s linear 1.4s infinite;}
+@keyframes bball-in{
+  0%{opacity:0;transform:rotate(-540deg) scale(.5);}
+  60%{opacity:1;}
+  100%{opacity:.92;transform:rotate(0deg) scale(1);}
+}
+@keyframes bball-idle{to{transform:rotate(360deg);}}
+
+@media (max-width:760px){
+  .bband-row{gap:2px;}
+  .bband{margin-bottom:10px;}
+}
 @media (prefers-reduced-motion: reduce){
-  .intro{display:none !important;}
-  body.intro-pending .brand{visibility:visible !important;}
+  .bband-row span{opacity:.1 !important;animation:none !important;transform:none !important;}
+  .bband-ball{opacity:.92 !important;animation:none !important;transform:none !important;}
 }
