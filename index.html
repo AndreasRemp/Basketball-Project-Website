@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=7" />
+<link rel="stylesheet" href="styles.css?v=8" />
 </head>
 <body>
 
@@ -170,7 +170,12 @@
               <img src="assets/img/ball.png?v=4" width="256" height="256" alt="" />
               <span>1 shot</span>
             </div>
-            <div class="hud hud-verdict" aria-hidden="true">
+            <div class="hud hud-read" aria-hidden="true">
+            <div><span>Release</span><b data-count="2.21" data-suffix=" m" data-decimals="2">0</b></div>
+            <div><span>Shot angle</span><b data-count="57" data-suffix="&deg;">0</b></div>
+            <div><span>Elbow</span><b data-count="175" data-suffix="&deg;">0</b></div>
+          </div>
+          <div class="hud hud-verdict" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg>
               Made
             </div>
@@ -219,31 +224,6 @@
         </svg>
       </span>
     </a>
-  </div>
-</section>
-
-<!-- ============ READOUT ============ -->
-<!-- The three numbers used to sit in the hero, where a visitor who had not yet
-     been told what the app does had no reason to care about them. They land
-     here instead, one screen later, right before the problem they answer.
-     They come from the shot broken down in #output, not from the hero clip. -->
-<section class="readout">
-  <div class="wrap readout-inner" data-reveal>
-    <div class="hero-stats">
-      <div class="hstat">
-        <span class="hstat-num" data-count="57" data-suffix="°">0</span>
-        <span class="hstat-label">release angle</span>
-      </div>
-      <div class="hstat">
-        <span class="hstat-num" data-count="175" data-suffix="°">0</span>
-        <span class="hstat-label">elbow at release</span>
-      </div>
-      <div class="hstat">
-        <span class="hstat-num" data-count="2.21" data-suffix="m" data-decimals="2">0</span>
-        <span class="hstat-label">release height</span>
-      </div>
-    </div>
-    <a class="hstat-source" href="#output">One real shot, broken down below</a>
   </div>
 </section>
 
@@ -768,6 +748,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

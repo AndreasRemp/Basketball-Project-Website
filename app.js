@@ -91,7 +91,7 @@ function initHero() {
   requestAnimationFrame(() => {
     document.body.classList.add("is-loaded");
     setTimeout(() => {
-      $$(".hstat-num").forEach(el => {
+      $$("[data-count]").forEach(el => {
         countUp(el, parseFloat(el.dataset.count), {
           suffix: el.dataset.suffix || "",
           decimals: parseInt(el.dataset.decimals || "0", 10)

@@ -375,14 +375,7 @@ h1 .line:last-child{
 
 .hero-stats{display:flex;gap:clamp(20px,3.4vw,46px);flex-wrap:wrap;}
 
-/* --- Readout strip (the three numbers, one screen down) --- */
-.readout{padding:clamp(6px,0.8vw,12px) 0 0;}
-.readout-inner{
-  display:flex;align-items:flex-end;justify-content:space-between;
-  gap:24px;flex-wrap:wrap;
-  padding-bottom:clamp(16px,1.7vw,24px);
-  border-bottom:1px solid var(--stroke);
-}
+
 
 /* ---------- Scroll cue ---------- */
 .hero-cue{position:relative;display:flex;justify-content:center;margin-top:clamp(10px,1vw,15px);}
@@ -402,16 +395,6 @@ h1 .line:last-child{
   0%,100%{transform:translateY(-2px);}
   50%{transform:translateY(3px);}
 }
-.hstat{display:flex;flex-direction:column;gap:3px;}
-.hstat-num{font-family:var(--mono);font-size:clamp(24px,2.8vw,34px);font-weight:600;color:var(--text);line-height:1;}
-.hstat-label{font-size:12.5px;color:var(--faint);letter-spacing:0.02em;}
-.hstat-source{
-  display:inline-block;margin-top:0;
-  font-size:12.5px;color:var(--faint);
-  border-bottom:1px solid rgba(244,247,255,0.18);
-  transition:color .2s,border-color .2s;
-}
-.hstat-source:hover{color:var(--muted);border-bottom-color:var(--accent);}
 
 /* --- Hero scope (framed release still) --- */
 .hero-visual{display:flex;justify-content:center;}
@@ -1393,6 +1376,20 @@ h1 .line:last-child{
 .hud-count{top:5.5%;left:3.6%;}
 .hud-count img{width:1.35em;height:1.35em;display:block;object-fit:contain;}
 .hud-verdict{top:5.5%;right:3.6%;color:var(--good);}
+
+/* The three readings, bottom right, in the app's own label/value pairing. */
+.hud-read{
+  right:3.6%;bottom:5.5%;
+  flex-direction:column;align-items:stretch;gap:4px;
+  padding:9px 13px;border-radius:14px;
+}
+.hud-read div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;line-height:1;}
+.hud-read span{font-size:clamp(9.5px,.78vw,12px);font-weight:600;color:rgba(244,247,255,.6);}
+.hud-read b{
+  font-family:var(--mono);font-size:clamp(12px,1.08vw,15px);font-weight:600;
+  color:var(--good);text-align:right;min-width:4.1em;
+}
+.is-loaded .hud-read{animation:hud-in .5s var(--ease) calc(var(--seq,0s) + 1.22s) forwards;}
 .hud-verdict svg{width:.95em;height:.95em;display:block;}
 
 /* The counter is there from the start; the verdict lands with the ball, on the
@@ -1404,4 +1401,14 @@ h1 .line:last-child{
 
 @media (prefers-reduced-motion: reduce){
   .hud{opacity:1 !important;animation:none !important;transform:none !important;}
+}
+
+/* On a narrow screen the four chips crowd the clip, so they drop a size and
+   the readings give back the padding they do not need. */
+@media (max-width:620px){
+  .hud{padding:4px 9px;gap:5px;}
+  .hud-read{padding:7px 10px;gap:3px;}
+  .hud-read div{gap:8px;}
+  .hud-read b{min-width:3.5em;}
+  .scope-tag{padding:4px 10px;gap:6px;}
 }
