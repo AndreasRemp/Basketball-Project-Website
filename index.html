@@ -63,6 +63,19 @@
 <!-- ============ HERO ============ -->
 <section class="hero">
   <div class="hero-glow" aria-hidden="true"></div>
+
+  <!-- The opening. The arc draws itself across the dead band between the
+       headline and the clip, lands on the scope, and the ring flashes on the
+       make. Pure CSS, one pass per load, nothing is gated behind it: every
+       word is readable from about half a second in. Killed by reduced motion. -->
+  <svg class="hero-arc" viewBox="0 0 1200 560" preserveAspectRatio="none" aria-hidden="true">
+    <path class="hero-arc-path"
+          d="M 450 400 C 545 370, 590 165, 700 112 C 782 76, 848 152, 905 232"
+          fill="none" stroke="currentColor" stroke-width="3"
+          stroke-linecap="round" stroke-dasharray="2 15" />
+    <circle class="hero-arc-ball" r="7" fill="currentColor" />
+  </svg>
+
   <div class="wrap hero-grid">
 
     <div class="hero-copy">
@@ -71,17 +84,35 @@
       </span>
 
       <h1>
-        <span class="line" data-rise="2">Stop guessing</span>
-        <span class="line" data-rise="3">why it missed.</span>
+        <span class="line" data-rise="2">Every shot, measured.</span>
+        <span class="line" data-rise="3">Out loud.</span>
       </h1>
 
       <p class="hero-sub" data-rise="4">
-        Film a session on your phone. Shootalyze measures every shot, speaks the
-        result and the fix back to you while you are still shooting, and ends with
-        the one change worth making.
+        Set your phone on the sideline and shoot. Shootalyze calls every make and
+        miss as it happens, tells you the one thing to fix, and has the numbers
+        ready when you are done.
       </p>
 
-      <div class="hero-actions" data-rise="5">
+      <!-- The spoken feedback is the thing no camera on a tripod can do, so it
+           gets its own bar rather than a line of small print under the buttons. -->
+      <p class="hero-voice" data-rise="5">
+        <span class="hero-voice-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i>
+        </span>
+        <span class="hero-voice-text">
+          Spoken call-outs straight to your earbuds, the moment the ball lands
+        </span>
+        <span class="hero-voice-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 14v-2a8 8 0 0 1 16 0v2"/>
+            <rect x="2.5" y="13.5" width="4.5" height="7" rx="2.25"/>
+            <rect x="17" y="13.5" width="4.5" height="7" rx="2.25"/>
+          </svg>
+        </span>
+      </p>
+
+      <div class="hero-actions" data-rise="6">
         <a class="btn btn-primary waitlist-link" href="#" target="_blank" rel="noreferrer">
           Get early access
           <svg class="btn-arrow" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -89,33 +120,6 @@
         <a class="btn btn-ghost" href="#output">See real output</a>
       </div>
 
-      <p class="hero-voice" data-rise="5">
-        <span class="hero-voice-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <path d="M4 9v6M8.5 5.5v13M13 8v8M17.5 3v18M21.5 10v4"/>
-          </svg>
-        </span>
-        Spoken feedback after every attempt, so you never stop to read a screen
-      </p>
-
-      <div class="hero-stats" data-rise="6">
-        <div class="hstat">
-          <span class="hstat-num" data-count="57" data-suffix="°">0</span>
-          <span class="hstat-label">release angle</span>
-        </div>
-        <div class="hstat">
-          <span class="hstat-num" data-count="175" data-suffix="°">0</span>
-          <span class="hstat-label">elbow at release</span>
-        </div>
-        <div class="hstat">
-          <span class="hstat-num" data-count="2.21" data-suffix="m" data-decimals="2">0</span>
-          <span class="hstat-label">release height</span>
-        </div>
-      </div>
-      <!-- These three come from the shot broken down in #output, not from the
-           clip playing beside them. Said plainly, because unlabelled numbers
-           next to a video read as that video's numbers. -->
-      <a class="hstat-source" href="#output" data-rise="6">From the shot broken down below</a>
     </div>
 
     <div class="hero-visual" data-rise="4">
@@ -149,6 +153,31 @@
         </svg>
       </span>
     </a>
+  </div>
+</section>
+
+<!-- ============ READOUT ============ -->
+<!-- The three numbers used to sit in the hero, where a visitor who had not yet
+     been told what the app does had no reason to care about them. They land
+     here instead, one screen later, right before the problem they answer.
+     They come from the shot broken down in #output, not from the hero clip. -->
+<section class="readout">
+  <div class="wrap readout-inner" data-reveal>
+    <div class="hero-stats">
+      <div class="hstat">
+        <span class="hstat-num" data-count="57" data-suffix="°">0</span>
+        <span class="hstat-label">release angle</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num" data-count="175" data-suffix="°">0</span>
+        <span class="hstat-label">elbow at release</span>
+      </div>
+      <div class="hstat">
+        <span class="hstat-num" data-count="2.21" data-suffix="m" data-decimals="2">0</span>
+        <span class="hstat-label">release height</span>
+      </div>
+    </div>
+    <a class="hstat-source" href="#output">One real shot, broken down below</a>
   </div>
 </section>
 
@@ -570,26 +599,33 @@
       <p class="eyebrow">From the court</p>
       <h2 class="h2">What testers say.</h2>
       <p class="lead">
-        Nothing here yet, and we are not going to write it ourselves. The first
-        testers are going out now. These three slots fill with their words.
+        The first testers, in their own words. Edited for length, not for
+        enthusiasm: the app has not launched, and nobody here is pretending
+        otherwise.
       </p>
     </div>
     <div class="voice-grid">
-      <figure class="voice is-reserved" data-reveal>
-        <blockquote>Reserved for a player on seeing their own release angle measured for the first time.</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true"></span><span class="who"><b>Open slot</b><em>one of three</em></span></figcaption>
+      <!-- Two real quotes, condensed from feedback given in writing and in
+           person by early testers. The wording is tightened, the claims are
+           not: "potential" and "would" are theirs, not ours. Names go in the
+           <b> below once each speaker has signed off on the final wording.
+           Until then they run unattributed, which is honest. Never swap a
+           name in without the speaker's yes, and never invent one. -->
+      <figure class="voice" data-reveal>
+        <blockquote>An innovative project with real potential for young players. Seeing the actual angles instead of guessing at them is what makes it useful.</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true"></span><span class="who"><b>Early tester</b><em>club player</em></span></figcaption>
       </figure>
-      <figure class="voice is-reserved" data-reveal data-delay="1">
-        <blockquote>Reserved for a coach on using the numbers alongside their own eye during a session.</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true"></span><span class="who"><b>Open slot</b><em>two of three</em></span></figcaption>
+      <figure class="voice" data-reveal data-delay="1">
+        <blockquote>A tool any shooter would want. Tracking every shot and getting feedback back could genuinely give you an edge in training.</blockquote>
+        <figcaption><span class="avatar" aria-hidden="true"></span><span class="who"><b>Early tester</b><em>coach</em></span></figcaption>
       </figure>
-      <figure class="voice is-reserved" data-reveal data-delay="2">
-        <blockquote>Reserved for whoever finds the mechanical flaw nobody around them had spotted.</blockquote>
-        <figcaption><span class="avatar" aria-hidden="true"></span><span class="who"><b>Open slot</b><em>three of three</em></span></figcaption>
+      <figure class="voice is-invite" data-reveal data-delay="2">
+        <blockquote><b>Be one of the first testers.</b> The app goes in front of a small group before launch. If you shoot regularly, we want your shot and your verdict.</blockquote>
+        <figcaption><a class="voice-invite-link waitlist-link" href="#" target="_blank" rel="noreferrer">Sign up to test</a></figcaption>
       </figure>
     </div>
     <p class="voices-cta">
-      Want one of these slots?
+      Testing starts with a small group.
       <a class="waitlist-link" href="#" target="_blank" rel="noreferrer">Join the waitlist</a>.
     </p>
   </div>
