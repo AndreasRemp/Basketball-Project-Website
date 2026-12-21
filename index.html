@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=5" />
+<link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
 
@@ -165,13 +165,20 @@
             <span class="dot" aria-hidden="true"></span>TRACKING LIVE
           </div>
 
+          <!-- The hardware that makes a dark rectangle read as a handset:
+               earpiece slot and lens on the short edge that is the phone's
+               top, volume pair and power on the long edges. -->
+          <span class="ph-ear" aria-hidden="true"></span>
           <span class="ph-cam" aria-hidden="true"></span>
-          <span class="ph-btn ph-btn-a" aria-hidden="true"></span>
-          <span class="ph-btn ph-btn-b" aria-hidden="true"></span>
+          <span class="ph-btn ph-vol-a" aria-hidden="true"></span>
+          <span class="ph-btn ph-vol-b" aria-hidden="true"></span>
+          <span class="ph-btn ph-pwr" aria-hidden="true"></span>
         </div>
 
-        <svg class="tripod" viewBox="0 0 160 104" aria-hidden="true" focusable="false">
-          <!-- back leg first, darker, so it reads as sitting behind the others -->
+        <svg class="tripod" viewBox="0 0 160 116" aria-hidden="true" focusable="false">
+          <!-- contact shadow first, so the feet sit on something -->
+          <ellipse class="tp-shadow" cx="80" cy="103" rx="52" ry="6" />
+          <!-- back leg next, darker, so it reads as sitting behind the others -->
           <path class="tp-leg tp-back" d="M80 42 L80 92" />
           <path class="tp-leg" d="M80 41 L38 97" />
           <path class="tp-leg" d="M80 41 L122 97" />
@@ -746,6 +753,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

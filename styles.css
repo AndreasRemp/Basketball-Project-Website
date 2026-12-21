@@ -428,12 +428,16 @@ h1 .line:last-child{
    lens on the short edge and two buttons on the long one. */
 .scope{
   position:relative;z-index:1;width:100%;
-  padding:13px 44px;border-radius:34px;
+  /* percentages so the bezel stays proportional at any width; a px
+     bezel went thin on a phone and stopped reading as one */
+  padding:2.37% 8%;border-radius:clamp(20px,2.3vw,34px);
   border:1px solid rgba(255,255,255,0.14);
   background:
     linear-gradient(180deg,rgba(255,255,255,0.10),transparent 42%),
     linear-gradient(170deg,#2b3446,#141b29 62%,#0d1420);
-  box-shadow:var(--shadow-lg),inset 0 0 0 1px rgba(0,0,0,.45);
+  /* two rings: a light one for the metal rail, a dark one for the
+     edge under it */
+  box-shadow:0 0 0 2px #596480,0 0 0 3.5px #1b2230,var(--shadow-lg),inset 0 0 0 1px rgba(0,0,0,.5);
   /* No transform transition here. The pointer parallax in app.js eases this
      per frame; a transition on top would fight it and trail the cursor. */
 }
@@ -1313,18 +1317,35 @@ h1 .line:last-child{
 }
 
 /* ---------- Phone hardware ---------- */
+/* Earpiece slot and lens sit on the short edge that is the phone's top. */
+.ph-ear{
+  position:absolute;left:3.1%;top:50%;transform:translateY(-50%);
+  width:4px;height:17%;min-height:28px;border-radius:3px;
+  background:#070a12;
+  box-shadow:inset 0 0 2px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.07);
+}
 .ph-cam{
-  position:absolute;left:7px;top:50%;transform:translateY(-50%);
-  width:5px;height:5px;border-radius:50%;
-  background:radial-gradient(circle at 35% 35%,#55627d,#090d16 72%);
-  box-shadow:0 0 0 1px rgba(255,255,255,.10);
+  position:absolute;left:5.3%;top:50%;transform:translateY(-50%);
+  width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 34% 32%,#707e9c,#070b13 70%);
+  box-shadow:0 0 0 1.5px #10151f,0 0 0 2.5px rgba(255,255,255,.08);
 }
+/* Volume pair and power on the long edges, where they belong once the phone
+   is on its side. */
 .ph-btn{
-  position:absolute;right:-1px;width:2px;border-radius:2px;
-  background:linear-gradient(180deg,#39445c,#222b3b);
+  position:absolute;height:3.5px;border-radius:2px;
+  background:linear-gradient(180deg,#4b5670,#232a39);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.6);
 }
-.ph-btn-a{top:30%;height:34px;}
-.ph-btn-b{top:52%;height:22px;}
+.ph-vol-a{top:-3px;left:23%;width:30px;}
+.ph-vol-b{top:-3px;left:29.5%;width:30px;}
+.ph-pwr{bottom:-3px;left:25%;width:42px;}
+
+/* A single sheen across the glass, the way a device render reads. */
+.scope::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:linear-gradient(118deg,rgba(255,255,255,.09) 0%,rgba(255,255,255,.025) 20%,transparent 40%);
+}
 
 /* ---------- Tripod ---------- */
 /* Deliberately undersized against the phone. The small sideline tripods do
@@ -1344,8 +1365,8 @@ h1 .line:last-child{
 .tp-head{fill:#3b4760;}
 .tp-dot{fill:var(--accent);opacity:.9;}
 .tp-plate{fill:#2b3446;}
+.tp-shadow{fill:rgba(0,0,0,.6);filter:blur(5px);}
 
 @media (max-width:760px){
   .tripod{width:88px;}
-  .scope{padding:9px 24px;border-radius:22px;}
 }
