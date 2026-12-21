@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=3" />
+<link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
 
@@ -78,17 +78,18 @@
     <circle class="hero-arc-ball" r="7" fill="currentColor" />
   </svg>
 
-  <!-- The name, set across the full width directly under the menu, with the
-       second letter standing in as a real basketball from the app's own mark.
-       It arrives bright, then falls back to a watermark so it reads as part of
-       the background rather than a second headline competing with the first.
-       aria-hidden: the header already announces the brand once, and a screen
-       reader does not need it spelled out letter by letter. -->
-  <div class="bband" aria-hidden="true">
-    <div class="wrap bband-row">
-      <span>S</span><span>H</span>
+  <!-- The name under the menu, with the second O replaced by a real
+       basketball. It opens large, holds for a beat while the ball spins, then
+       settles small and centred. Anton, skewed, because the brief was sports
+       lettering: the ball is not skewed with it, since a slanted ball reads as
+       a mistake rather than as speed.
+       aria-hidden: the header announces the brand already, and a screen reader
+       does not need it a second time, letter by letter. -->
+  <div class="bband">
+    <div class="bband-lockup" aria-hidden="true">
+      <span class="bband-text">SHO</span>
       <img class="bband-ball" src="assets/img/ball.png" width="256" height="256" alt="" />
-      <span>O</span><span>T</span><span>A</span><span>L</span><span>Y</span><span>Z</span><span>E</span>
+      <span class="bband-text">TALYZE</span>
     </div>
   </div>
 
@@ -718,6 +719,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
