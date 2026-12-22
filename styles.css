@@ -1237,7 +1237,35 @@ h1 .line:last-child{
   box-shadow:var(--shadow);
   overflow:hidden;
 }
-.phases img{width:100%;height:auto;display:block;}
+
+/* The four phases. Spacing is a grid gap now, so it can breathe without
+   re-exporting an image, and each frame carries its own name. */
+.phase-grid{
+  list-style:none;margin:0;
+  padding:clamp(10px,1.1vw,15px);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:clamp(9px,1.05vw,15px);
+}
+.phase{
+  position:relative;
+  border-radius:13px;overflow:hidden;
+  background:#0a0f1a;
+}
+.phase img{width:100%;height:auto;display:block;}
+.phase-label{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:30px 12px 10px;
+  background:linear-gradient(to top,rgba(4,7,12,0.9),rgba(4,7,12,0.55) 45%,transparent);
+  font-family:var(--mono);
+  font-size:clamp(9.5px,0.78vw,11.5px);
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--text);
+  pointer-events:none;
+}
+@media (max-width:620px){
+  /* four across is 80px a frame on a phone, so they pair up instead */
+  .phase-grid{grid-template-columns:repeat(2,1fr);}
+}
 .phases figcaption{
   padding:15px 22px 17px;
   border-top:1px solid var(--stroke);

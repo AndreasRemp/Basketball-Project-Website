@@ -23,7 +23,7 @@
 <link rel="canonical" href="https://andreasremp.github.io/Basketball-Project-Website/" />
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=13" />
+<link rel="stylesheet" href="styles.css?v=14" />
 </head>
 <body>
 
@@ -350,13 +350,37 @@
       </div>
     </div>
 
+    <!-- Four separate frames rather than one composited strip: the spacing
+         between them is then a grid gap rather than baked into a JPEG, and
+         each phase carries its name as real text on the image, so a reader
+         matches the word to the pose without counting along a sentence.
+         An ordered list because it is a sequence. -->
     <figure class="phases" data-reveal>
-      <img src="assets/img/form-sequence.jpg?v=11" width="2436" height="966"
-           alt="One shot in four frames, from the dip through the rise and the release to the follow-through, with the body skeleton and the ball marked in each" loading="lazy" decoding="async" />
+      <ol class="phase-grid">
+        <li class="phase">
+          <img src="assets/img/phase-1.jpg?v=14" width="600" height="968"
+               alt="The dip: knees bent, ball low, the body loaded before the shot, with the body skeleton marked" loading="lazy" decoding="async" />
+          <span class="phase-label">Dip</span>
+        </li>
+        <li class="phase">
+          <img src="assets/img/phase-2.jpg?v=14" width="600" height="968"
+               alt="The rise: knees extending, ball brought up past the head, with the body skeleton marked" loading="lazy" decoding="async" />
+          <span class="phase-label">Rise</span>
+        </li>
+        <li class="phase">
+          <img src="assets/img/phase-3.jpg?v=14" width="600" height="968"
+               alt="The release: arm extended, the ball just out of the hand and circled by the tracker, with the body skeleton marked" loading="lazy" decoding="async" />
+          <span class="phase-label">Release</span>
+        </li>
+        <li class="phase">
+          <img src="assets/img/phase-4.jpg?v=14" width="600" height="968"
+               alt="The follow-through: arm still extended after the ball has gone, with the body skeleton marked" loading="lazy" decoding="async" />
+          <span class="phase-label">Follow-through</span>
+        </li>
+      </ol>
       <figcaption>
-        <strong>One shot, four moments.</strong> Dip, rise, release, follow-through.
-        Angles are measured by tracking the body through every frame, not the one
-        where the ball leaves the hand.
+        <strong>One shot, four moments.</strong> Angles are measured by tracking
+        the body through every frame, not the one where the ball leaves the hand.
       </figcaption>
     </figure>
 
@@ -763,6 +787,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=13"></script>
+<script src="app.js?v=14"></script>
 </body>
 </html>
