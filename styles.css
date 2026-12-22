@@ -637,14 +637,24 @@ h1 .line:last-child{
   top:var(--header-h);
   /* full viewport column so the phone sits centred while the copy scrolls
      past it, rather than clinging to the top edge */
-  height:calc(100vh - var(--header-h));
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  /* capped on a tall display: a full-viewport column put the frame's centre
+     a long way down the page, so it hung below the fold while the section
+     heading was being read. */
+  height:min(calc(100vh - var(--header-h)), 880px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+  padding:12px 0;
 }
 
 .seq-phone{
   position:relative;
-  width:min(360px,92%);
-  aspect-ratio:560 / 1143;
+  /* sized from the height available, not from a fixed width: at 360px wide
+     the phone came to 735px and the column is 726px on a 798px viewport, so
+     it overflowed and the frame never sat fully on screen. Height first,
+     width derived, capped so it cannot get silly on a tall display. */
+  flex:0 1 auto;min-height:0;
+  height:100%;width:auto;
+  max-width:min(360px,92%);
+  aspect-ratio:560 / 1160;
   padding:9px;
   border-radius:34px;
   background:#05080f;
@@ -659,9 +669,9 @@ h1 .line:last-child{
 .seq-screens img{
   position:absolute;inset:0;
   width:100%;height:100%;
-  /* the five captures differ by about 3% in ratio; contain keeps every
-     screen whole instead of cropping a header or a report off an edge */
-  object-fit:contain;
+  /* all five captures are normalised to 560x1160, so each one fills the
+     frame identically and nothing shifts as the step changes */
+  object-fit:cover;
   opacity:0;transform:scale(1.015);
   transition:opacity .55s var(--ease),transform .55s var(--ease);
 }
@@ -676,7 +686,12 @@ h1 .line:last-child{
 .seq-intro .h2{margin-top:0;}
 
 .seq-steps{
-  list-style:none;margin:clamp(26px,4vw,52px) 0 0;padding:0 0 0 38px;
+  list-style:none;margin:clamp(26px,4vw,52px) 0 0;
+  /* trailing room: the stage unsticks when its bottom reaches the grid's,
+     and a step activates as it crosses the viewport centre. Without this the
+     last step was always read with the frame already sliding away, because
+     its centre sat 22vh above the grid bottom and needs 50vh. */
+  padding:0 0 34vh 38px;
   /* a rail down the sequence, so the scroll distance each step needs reads
      as a track being walked rather than as empty page */
   position:relative;
@@ -687,8 +702,10 @@ h1 .line:last-child{
 }
 .seq-step{
   /* each step needs its own stretch of scroll, otherwise all four sit in
-     the detection band at once and the phone cannot track them */
-  min-height:44vh;
+     the detection band at once and the phone cannot track them. 40vh is the
+     least that still keeps them apart, and the 4vh saved on each pays for
+     the trailing room the last step needs below. */
+  min-height:40vh;
   position:relative;
   display:flex;flex-direction:column;justify-content:center;
   padding:clamp(18px,2.4vw,26px) 0;
