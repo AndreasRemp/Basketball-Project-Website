@@ -11,7 +11,7 @@ const WAITLIST_URL = "https://forms.gle/WAUrEAFMLEEAnkxa8";
    with 57° tagged "excellent" while the coach note in the same object called
    the arc higher than ideal. */
 const DEMO = {
-  video: "assets/video/demo.mp4",
+  video: "assets/video/demo.mp4?v=13",
   metrics: [
     { id: "release", name: "Release angle",  value: 57,   suffix: "°" },
     { id: "elbow",   name: "Elbow angle",    value: 175,  suffix: "°" },
