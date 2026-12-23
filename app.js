@@ -16,7 +16,7 @@ const DEMO = {
     { id: "release", name: "Release angle",  value: 57,   suffix: "°" },
     { id: "elbow",   name: "Elbow angle",    value: 175,  suffix: "°" },
     { id: "knee",    name: "Knee angle",     value: 170,  suffix: "°" },
-    { id: "entry",   name: "Entry angle",    value: 61,   suffix: "°" },
+    { id: "entry",   name: "Entry angle",    value: 49,   suffix: "°" },
     { id: "height",  name: "Release height", value: 2.21, suffix: " m", decimals: 2 }
   ],
   feedback: `1. Shot mechanics
@@ -25,7 +25,7 @@ The elbow reaches full extension at release (175°), showing clean follow-throug
 
 2. Ball trajectory
 
-The 57° release angle creates a very steep 61° entry angle. This produces a soft drop but limits side-to-side margin for error.
+The 57° release angle brings the ball into the rim at 49°, a little steeper than the 43-47° window. The drop is soft, but the extra height costs depth control.
 
 3. Outcome
 
