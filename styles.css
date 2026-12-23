@@ -653,9 +653,14 @@ h1 .line:last-child{
      it overflowed and the frame never sat fully on screen. Height first,
      width derived, capped so it cannot get silly on a tall display. */
   flex:0 1 auto;min-height:0;
-  height:100%;width:auto;
-  max-width:min(360px,92%);
-  aspect-ratio:560 / 1160;
+  /* The 560x1160 ratio belongs to the SCREEN, not the frame. Setting it on
+     the frame made the border box 560:1160 and the padding came out of the
+     inside, leaving a screen of 340x750 (0.4536) for an image of 0.4828, so
+     object-fit:cover quietly shaved 17px off each side of every capture and
+     "Recent Analysis" lost its R. The frame now sizes to the screen.
+     max-height caps the derived width at 340 so the cap can never fight the
+     ratio and squeeze it back. */
+  height:100%;max-height:722px;width:fit-content;
   padding:9px;
   border-radius:34px;
   background:#05080f;
@@ -664,7 +669,8 @@ h1 .line:last-child{
 }
 
 .seq-screens{
-  position:relative;width:100%;height:100%;
+  position:relative;
+  height:100%;width:auto;aspect-ratio:560 / 1160;
   border-radius:26px;overflow:hidden;background:#000;
 }
 .seq-screens img{
@@ -741,10 +747,28 @@ h1 .line:last-child{
   .seq-stage{
     position:sticky;top:calc(var(--header-h) + 8px);
     z-index:2;order:-1;
-    padding-bottom:10px;
-    background:linear-gradient(180deg,var(--bg) 72%,transparent);
+    /* The fade has to start BELOW the phone. At 72% it began partway up the
+       frame, so a step heading scrolling past showed through the transparent
+       part and was cut in half by the phone. Opaque to the frame's foot, then
+       a short fade in the padding under it. */
+    padding-bottom:18px;
+    /* The band has to be invisible against the page. Painting flat var(--bg)
+       left a lighter rectangle, because the body carries two fixed radial
+       tints on top of that colour. Same background, same fixed attachment,
+       so it lines up exactly, and the fade is a mask rather than part of the
+       gradient. The phone ends where the fade starts, so it stays solid. */
+    background:
+      radial-gradient(900px 500px at 10% 0%, rgba(255,138,42,0.16), transparent 62%),
+      radial-gradient(900px 520px at 88% 8%, rgba(78,111,255,0.14), transparent 64%),
+      var(--bg);
+    background-attachment:fixed;
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent);
+            mask-image:linear-gradient(180deg,#000 calc(100% - 18px),transparent);
   }
-  .seq-phone{width:min(190px,52%);}
+  /* The stage is auto height here, so there is no height to size from:
+     drive the screen from its width instead and let the ratio give height. */
+  .seq-phone{width:min(190px,52%);height:auto;max-height:none;}
+  .seq-screens{width:100%;height:auto;}
   .seq-stage{height:auto;}
   .seq-step{min-height:0;}
   .seq-steps{padding-left:30px;}
