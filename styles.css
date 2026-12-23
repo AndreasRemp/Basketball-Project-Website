@@ -92,7 +92,7 @@ img{max-width:100%;display:block;}
 /* Was clamp(72px,9vw,132px): 264px of dead space between sections at desktop
    width, which read as holes in the page. 76px a side gives 152px between
    neighbours, enough to separate without stranding them. */
-.section{padding:clamp(42px,4.4vw,64px) 0;}
+.section{padding:clamp(38px,3.5vw,52px) 0;}
 
 /* Keep anchor targets clear of the sticky header */
 section[id]{scroll-margin-top:calc(var(--header-h) + 18px);}
@@ -1505,12 +1505,12 @@ h1 .line:last-child{
 }
 
 /* Even rhythm below the hero. A section that ends in a card carries ~25px of
-   the card's own padding before its edge, so it reads 102px to the next one;
-   a section that ends in plain text has none and reads 128px. These four end
-   in text, so they give that 25px back and every junction matches. */
+   the card's own padding before its edge, so it reads tighter to the next one
+   than a section ending in plain text, which has none. These four end in text,
+   so they give that 25px back and every junction matches. */
 #who,
 .section.when,
 #pricing,
 .section.voices{
-  padding-bottom:clamp(20px,2.7vw,39px);
+  padding-bottom:clamp(16px,1.8vw,26px);
 }
