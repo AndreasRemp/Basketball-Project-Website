@@ -92,7 +92,7 @@ img{max-width:100%;display:block;}
 /* Was clamp(72px,9vw,132px): 264px of dead space between sections at desktop
    width, which read as holes in the page. 76px a side gives 152px between
    neighbours, enough to separate without stranding them. */
-.section{padding:clamp(46px,5vw,76px) 0;}
+.section{padding:clamp(42px,4.4vw,64px) 0;}
 
 /* Keep anchor targets clear of the sticky header */
 section[id]{scroll-margin-top:calc(var(--header-h) + 18px);}
@@ -594,9 +594,10 @@ h1 .line:last-child{
 }
 
 .source-note{
-  /* generous bottom margin: this is the last thing in its section and was
-     butting up against the next one */
-  margin:22px 2px 30px;
+  /* no bottom margin: the section's own padding already separates this from
+     what follows, and the extra 30px pushed the pricing junction to 177px
+     against a 121px rhythm everywhere else */
+  margin:22px 2px 0;
   font-size:12.8px;line-height:1.6;color:var(--faint);
   max-width:78ch;
 }
@@ -1501,4 +1502,15 @@ h1 .line:last-child{
 .link-btn,
 .voice-invite-link{
   padding-block:5px;
+}
+
+/* Even rhythm below the hero. A section that ends in a card carries ~25px of
+   the card's own padding before its edge, so it reads 102px to the next one;
+   a section that ends in plain text has none and reads 128px. These four end
+   in text, so they give that 25px back and every junction matches. */
+#who,
+.section.when,
+#pricing,
+.section.voices{
+  padding-bottom:clamp(20px,2.7vw,39px);
 }
