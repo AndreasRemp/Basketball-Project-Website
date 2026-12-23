@@ -170,8 +170,12 @@
               <span>1 shot</span>
             </div>
             <div class="hud hud-read" aria-hidden="true">
-            <div><span>Release</span><b data-count="2.21" data-suffix=" m" data-decimals="2">0</b></div>
-            <div><span>Shot angle</span><b data-count="57" data-suffix="&deg;">0</b></div>
+            <!-- These are this clip's own numbers, not the breakdown's. The
+                 hero plays shot-track.mp4; fitting the arc it draws gives a
+                 49 degree release from 2.13 m. The breakdown below is a
+                 different shot on a different court and reads 57 and 2.21. -->
+            <div><span>Release</span><b data-count="2.13" data-suffix=" m" data-decimals="2">0</b></div>
+            <div><span>Shot angle</span><b data-count="49" data-suffix="&deg;">0</b></div>
             <div><span>Elbow</span><b data-count="175" data-suffix="&deg;">0</b></div>
           </div>
           <div class="hud hud-verdict" aria-hidden="true">
@@ -408,9 +412,9 @@
                  alt="The app home screen with Start Session, Session History, Account and Settings" loading="lazy" decoding="async" />
             <img data-screen="2" src="assets/img/flow-2.jpg?v=15" width="560" height="1160"
                  alt="Session setup: where to place the phone, shooting hand, how often feedback is spoken, a voice feedback toggle and a maximum shot count" loading="lazy" decoding="async" />
-            <img data-screen="3" src="assets/img/flow-3.jpg?v=19" width="560" height="1160"
+            <img data-screen="3" src="assets/img/flow-3.jpg?v=20" width="560" height="1160"
                  alt="Session results: shooting percentage, counts of made, missed and unsure shots, and average release, entry, elbow and knee angles each marked against an ideal range" loading="lazy" decoding="async" />
-            <img data-screen="4" src="assets/img/flow-4.jpg?v=19" width="560" height="1160"
+            <img data-screen="4" src="assets/img/flow-4.jpg?v=20" width="560" height="1160"
                  alt="Best versus worst shot compared by release, elbow, knee and entry angle, followed by a written coach report and a list of recommended drills" loading="lazy" decoding="async" />
           </div>
         </div>
@@ -461,7 +465,7 @@
     </div>
 
     <figure class="app-live" data-reveal>
-      <img src="assets/img/live-track.jpg?v=19" width="1400" height="657"
+      <img src="assets/img/live-track.jpg?v=20" width="1400" height="657"
            alt="The app during a session on an outdoor court, with the shot called made and the release and entry angle for the last attempt shown at the edge of the screen" loading="lazy" decoding="async" />
       <figcaption>
         <strong>A real session, mid-shot.</strong> The count, the call and the
@@ -786,6 +790,6 @@
   </div>
 </footer>
 
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>

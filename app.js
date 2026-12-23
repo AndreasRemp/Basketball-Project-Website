@@ -42,13 +42,14 @@ Key cue: keep the timing and flatten the arc slightly.`
    Release angle: the free-throw optimum sits near 52° at a 7ft release and
    moves with player height, roughly 48.7° at 7'0" up to 52.2° at 5'4". Jump
    shots sit in the same band and flatten with distance, about 52-55° close in
-   and 48-50° further out. 48-54° spans free-throw through mid-range.
+   and 48-50° further out, flattening further again from three-point range.
+   46-54° spans free-throw through the long end of that.
    Entry angle: 45° leaves the largest effective opening at the rim, and the
    penalty for error grows sharply above it, so 43-47° with 2° either side.
    Elbow and knee: near-full extension through release, so 160° and up.
    Release height: no single target, higher is simply better, so no verdict. */
 const TARGETS = {
-  release: { min: 48,  max: 54, label: "target 48-54°" },
+  release: { min: 46,  max: 54, label: "target 46-54°" },
   entry:   { min: 43,  max: 47, label: "target 43-47°" },
   elbow:   { min: 160,          label: "target 160°+" },
   knee:    { min: 160,          label: "target 160°+" },
